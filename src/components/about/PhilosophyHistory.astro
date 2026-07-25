@@ -1,0 +1,68 @@
+---
+import Container from '../shared/Container.astro';
+import { Image } from 'astro:assets';
+import philosophyImage from '../../assets/img/about-page-img-06.jpg';
+
+const steps = [
+  {
+    title: "Story",
+    description: "We start with what the brand wants people to feel, and what makes it distinct."
+  },
+  {
+    title: "Concept",
+    description: "That idea becomes a cohesive visual world — mood, color, texture, motion."
+  },
+  {
+    title: "Execution",
+    description: "Campaign assets for launches, social media, and digital marketing — built end-to-end."
+  }
+];
+---
+
+<section class="py-24">
+  <Container>
+    <div class="grid lg:grid-cols-2 gap-20 lg:gap-32 items-start">
+      {/* Philosophy Column */}
+      <div class="space-y-8">
+        <div class="flex items-center gap-4">
+          <div class="h-[1px] w-12 bg-primary" />
+          <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-primary">Philosophy</h2>
+        </div>
+        <h3 class="text-3xl font-black leading-tight font-serif-display">Strong campaign visuals should do more than look beautiful.</h3>
+        <p class="text-stone-600 dark:text-stone-400 leading-loose">
+          They should communicate a feeling, create recognition, and give audiences a reason to remember the brand. Every project begins with the story: what the brand wants people to feel, what makes the product distinct, and how that idea can translate into a cohesive visual world.
+        </p>
+        <p class="text-stone-600 dark:text-stone-400 leading-loose">
+          We blend marketing strategy with an editorial eye, creating work that is both visually distinctive and grounded in a clear brand story — from early creative direction and moodboards to final campaign assets.
+        </p>
+        <div class="pt-4">
+          <Image
+            src={philosophyImage}
+            alt="Fonte Studio creative process detail"
+            widths={[240, 540, 720, philosophyImage.width]}
+            sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${philosophyImage.width}px`}
+          />
+        </div>
+      </div>
+
+      {/* How We Work Column */}
+      <div class="space-y-8 lg:pt-32">
+        <div class="flex items-center gap-4">
+          <div class="h-[1px] w-12 bg-primary" />
+          <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-primary">How We Work</h2>
+        </div>
+        <h3 class="text-3xl font-black leading-tight font-serif-display">From an idea to a complete visual world.</h3>
+        <div class="space-y-10">
+          {steps.map((step, i) => (
+            <div class="relative pl-8 border-l border-stone-200 dark:border-stone-800">
+              <div class:list={["absolute -left-[5px] top-0 size-2.5 rounded-full", i === 0 ? "bg-primary" : "bg-primary/40"]} />
+              <span class="text-xs font-black text-primary">{String(i + 1).padStart(2, '0')}</span>
+              <p class="font-bold mt-1">{step.title}</p>
+              <p class="text-sm text-stone-500 mt-2 italic">{step.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,39 @@
+---
+import Container from '../shared/Container.astro';
+import Icon from '../shared/Icon.astro';
+import founderImage from '../../assets/img/about-page-img-01.jpg';
+import { Image } from 'astro:assets';
+---
+
+<section class="py-24 bg-white dark:bg-stone-900/30">
+  <Container>
+    <div class="flex items-center gap-4 mb-16">
+      <div class="h-[1px] w-12 bg-primary" />
+      <h2 class="text-sm font-bold uppercase tracking-[0.3em] text-primary">Founder</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-4">
+        <div class="aspect-[4/5] overflow-hidden rounded mb-4 bg-stone-100 dark:bg-stone-800 relative max-w-sm">
+          <Image
+            src={founderImage}
+            alt="Amanda Santos, Founder & Creative Director of Fonte Studio"
+            widths={[240, 540, 720, founderImage.width]}
+            sizes={`(max-width: 360px) 240px, (max-width: 720px) 540px, (max-width: 1600px) 720px, ${founderImage.width}px`}
+          />
+        </div>
+      </div>
+      <div class="md:col-span-8">
+        <h3 class="text-3xl font-black mb-1 font-serif-display">Amanda Santos</h3>
+        <p class="text-xs text-primary font-bold uppercase tracking-widest mb-6">Founder &amp; Creative Director</p>
+        <p class="text-stone-600 dark:text-stone-400 leading-loose max-w-xl mb-8">
+          Amanda blends marketing strategy with an editorial eye — leading creative direction, moodboards, and AI-powered imagery from first concept through final campaign assets.
+        </p>
+        <a href="/contact" class="group inline-flex items-center gap-2 text-primary font-bold text-sm hover:gap-3 transition-all">
+          Work With Us
+          <Icon name="arrow-narrow-right" size={20} class="transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </Container>
+</section>

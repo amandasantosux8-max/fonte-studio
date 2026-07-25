@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/img/about-page-img-05.jpg';
+---
+
+<section class="relative w-full h-[70vh] flex items-center overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <Image
+      src={heroImage}
+      alt="Fonte Studio — independent creative studio"
+      class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-1000"
+      loading="eager"
+      fetchpriority="high"
+      layout="full-width"
+      format="webp"
+      fit="cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-background-light dark:from-background-dark via-transparent to-transparent" />
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+    <div class="max-w-2xl">
+      <span class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Independent Creative Studio</span>
+      <h1 class="text-5xl md:text-7xl font-black leading-[1.1] mb-6 text-stone-900 dark:text-white font-serif-display">
+        Story first, <span class="text-primary">visuals</span> second.
+      </h1>
+      <p class="text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-lg">
+        Fonte Studio is an independent creative studio founded by marketer and creative director Amanda Santos. We develop campaign concepts, visual identities, and AI-powered imagery that help brands turn an idea into a complete visual world.
+      </p>
+    </div>
+  </div>
+</section>

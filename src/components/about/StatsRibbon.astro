@@ -1,0 +1,23 @@
+---
+import Container from '../shared/Container.astro';
+
+const stats = [
+  { value: "5+", label: "Years in Marketing & Creative Strategy" },
+  { value: "500+", label: "AI-Powered Images Created" },
+  { value: "30+", label: "Freelance & Brand Projects" },
+  { value: "End-to-End", label: "Campaign Development" }
+];
+---
+
+<section class="border-y border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/50">
+  <Container>
+    <div class="py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+      {stats.map((stat) => (
+        <div class="text-center md:text-left">
+          <p class="text-3xl font-black text-primary font-serif-display">{stat.value}</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-stone-500">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>

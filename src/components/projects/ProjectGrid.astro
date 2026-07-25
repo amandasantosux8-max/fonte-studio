@@ -1,0 +1,58 @@
+---
+import Container from '../shared/Container.astro';
+import ProjectCard from './ProjectCard.astro';
+import project1Image from '../../assets/img/projects-page-img-01.jpg';
+import project2Image from '../../assets/img/projects-page-img-02.jpg';
+import project3Image from '../../assets/img/projects-page-img-03.jpg';
+import project4Image from '../../assets/img/projects-page-img-04.jpg';
+
+const projects = [
+  {
+    title: "Nerea — Born of Water",
+    category: "Beauty",
+    location: "Editorial Beauty Campaign",
+    year: "2025",
+    image: project1Image,
+    alt: "A beauty campaign inspired by water, movement, and feminine transformation"
+  },
+  {
+    title: "One More Before We Go",
+    category: "Social",
+    location: "Social Content Series",
+    year: "2025",
+    image: project2Image,
+    alt: "A nostalgic social campaign for a New York coffee brand"
+  },
+  {
+    title: "Bottega MARE",
+    category: "Fashion",
+    location: "Editorial Fashion Campaign",
+    year: "2024",
+    image: project3Image,
+    alt: "A Mediterranean-inspired fashion campaign exploring sun, texture, and coastal living"
+  },
+  {
+    title: "Le Club Vert",
+    category: "Lifestyle",
+    location: "Editorial Lifestyle Campaign",
+    year: "2024",
+    image: project4Image,
+    alt: "A playful luxury campaign set within a surreal Mediterranean tennis club"
+  }
+];
+---
+
+<Container>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {projects.map((project) => (
+      <ProjectCard
+        title={project.title}
+        category={project.category}
+        location={project.location}
+        year={project.year}
+        image={project.image}
+        alt={project.alt}
+      />
+    ))}
+  </div>
+</Container>
